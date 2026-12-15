@@ -97,3 +97,26 @@ const partners = { updated_at: new Date().toISOString(), start: P_START,
   fields: ['dir', 'product', 'entity', 'approved', 'realized'], rows: [...ex.values()] };
 await writeFile('site/partners.json', JSON.stringify(partners));
 console.log(`OK: ${ex.size} exchanges with partner entities since ${P_START}`);
+
+// ---------- Whole network (global.html) ----------
+// EXPA office stats: approvals and realizations of every national entity for the current term.
+const PROG = { GV: 7, GTa: 8, GTe: 9 };
+const DIRS = { o: 'outgoing', i: 'incoming' };
+const net = new Map();
+for (const [d, dname] of Object.entries(DIRS)) {
+  for (const [p, pid] of Object.entries(PROG)) {
+    const j = await gq(`{ officeStats(tag:"MC", direction:"${dname}", programme_id:${pid}, ranking_parameter:approved_count) { approved_count realized_count office { id name } } }`, {});
+    for (const x of j.data.officeStats || []) {
+      if (!x.office) continue;
+      const o = net.get(x.office.id) || { id: x.office.id, name: nice(x.office.name.trim()) };
+      o[d + p] = [x.approved_count || 0, x.realized_count || 0];
+      net.set(x.office.id, o);
+    }
+  }
+}
+const NKEYS = ['oGV', 'oGTa', 'oGTe', 'iGV', 'iGTa', 'iGTe'];
+const global = { updated_at: new Date().toISOString(), period_from: process.env.TERM_START || '2026-08-01', my_id: String(MC),
+  fields: ['id', 'entity', ...NKEYS.flatMap((k) => [k + '_apd', k + '_re'])],
+  rows: [...net.values()].map((o) => [o.id, o.name, ...NKEYS.flatMap((k) => o[k] || [0, 0])]) };
+await writeFile('site/global.json', JSON.stringify(global));
+console.log(`OK: network stats for ${net.size} entities`);
