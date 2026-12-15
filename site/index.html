@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LIVE Â· AIESEC in Morocco Â· SUs & APDs</title>
+<style>
+:root{--bg:#f6f7fb;--panel:#fff;--fg:#1d2433;--mut:#6b7385;--line:#e4e7ee;--blue:#037ef3;--orange:#f85a40;--teal:#00c16e;--purple:#7552cc}
+@media (prefers-color-scheme: dark){:root{--bg:#12151c;--panel:#1b1f29;--fg:#e8ebf2;--mut:#9aa2b4;--line:#2a2f3c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.w{max-width:1200px;margin:0 auto;padding:24px 20px 40px;display:flex;flex-direction:column;gap:18px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.eb{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+h1{margin:4px 0 0;font-size:28px;font-weight:650}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--teal)}
+.dot.err{background:var(--orange)}
+@media (prefers-reduced-motion: no-preference){.dot:not(.err){animation:p 2s infinite}}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(0,193,110,.6)}70%{box-shadow:0 0 0 10px rgba(0,193,110,0)}100%{box-shadow:0 0 0 0 rgba(0,193,110,0)}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.c{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.k{font-size:12px;color:var(--mut)}.v{font-size:30px;font-weight:650;font-variant-numeric:tabular-nums;margin-top:4px}.n{font-size:12px;color:var(--mut);margin-top:2px}
+h2{font-size:16px;margin:0 0 2px;font-weight:600}.sub{font-size:12px;color:var(--mut);margin:0 0 10px}
+.ch{position:relative;min-height:260px}.ch svg{width:100%;display:block}
+.lg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--mut);margin-top:6px}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.15);border-radius:8px;padding:8px 10px;font-size:12px;white-space:nowrap;display:none;z-index:5}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:500}
+.foot{font-size:12px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="top">
+    <div><div class="eb">AIESEC in Morocco Â· MC HAKI Â· since 1 Aug 2026</div><h1>Rhythm of SUs &amp; APDs â€” live</h1></div>
+    <div class="live"><span class="dot" id="dot"></span><span id="st">Loadingâ€¦</span></div>
+  </div>
+  <div class="tiles" id="tiles"></div>
+  <div class="c"><h2>Sign-ups per day</h2><p class="sub">Bars = daily sign-ups Â· line = 7-day average</p><div class="ch" id="c1"></div>
+    <div class="lg"><span><i style="background:var(--blue)"></i>Sign-ups</span><span><i style="background:var(--orange)"></i>7-day average</span></div></div>
+  <div class="c"><h2>Approvals (APDs) per day</h2><p class="sub">oGX = Moroccan EPs approved abroad Â· iGX = approvals on Moroccan opportunities</p><div class="ch" id="c2"></div>
+    <div class="lg"><span><i style="background:var(--purple)"></i>oGX APDs</span><span><i style="background:var(--teal)"></i>iGX APDs</span></div></div>
+  <div class="c"><h2>Weekly rhythm</h2><p class="sub">Weeks start Monday. SUâ†’APD = oGX approvals per 100 sign-ups that week.</p>
+    <div style="overflow-x:auto"><table><thead><tr><th>Week of</th><th>SUs</th><th>oGX APDs</th><th>GV</th><th>GTa</th><th>GTe</th><th>iGX APDs</th><th>SUâ†’APD</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+  <div class="foot">Source: AIESEC GIS API (EXPA), refreshed about every 5 minutes; this page re-reads it every minute. SUs = people with home MC Morocco by registration date. APDs = applications by approval date (oGX: home MC Morocco; iGX: opportunity MC Morocco). Days in UTC. Counts only, no personal data.</div>
+</div>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const fmt = (n) => n.toLocaleString('en-US');
+const mf = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.append(e); return e; };
+let DATA = null;
+
+function chart(box, rows, keys, colors, line) {
+  box.innerHTML = '';
+  const W = box.clientWidth || 900, H = 260, m = {t: 14, r: 10, b: 26, l: 40};
+  const svg = el('svg', {viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': 'Daily chart'}, box);
+  const tip = document.createElement('div'); tip.className = 'tip'; box.append(tip);
+  const tot = (r) => keys.reduce((a, k) => a + r[k], 0);
+  let max = Math.max(1, ...rows.map(tot), ...(line ? rows.map((r) => r[line]) : [0]));
+  const raw = max / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = Math.max(1, [1, 2, 5, 10].map((x) => x * p10).find((x) => x >= raw)); max = step * 4;
+  const y = (v) => H - m.b - v / max * (H - m.t - m.b);
+  const bw = (W - m.l - m.r) / rows.length;
+  for (let i = 0; i <= 4; i++) {
+    const v = max * i / 4, yy = y(v);
+    el('line', {x1: m.l, x2: W - m.r, y1: yy, y2: yy, stroke: 'var(--line)'}, svg);
+    el('text', {x: m.l - 6, y: yy + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--mut)'}, svg).textContent = Math.round(v);
+  }
+  const names = {su: 'Sign-ups', og: 'oGX APDs', ig: 'iGX APDs'};
+  rows.forEach((r, i) => {
+    let base = 0;
+    keys.forEach((k, j) => { const v = r[k]; if (v) el('rect', {x: m.l + i * bw + bw * 0.12, width: Math.max(1, bw * 0.76), y: y(base + v), height: y(base) - y(base + v), fill: colors[j], rx: 1.5}, svg); base += v; });
+    const hit = el('rect', {x: m.l + i * bw, width: bw, y: m.t, height: H - m.t - m.b, fill: 'transparent'}, svg);
+    hit.addEventListener('pointermove', (ev) => {
+      tip.style.display = 'block'; tip.replaceChildren();
+      [mf(r.d), ...keys.map((k) => `${names[k]}: ${r[k]}`), ...(line ? [`7-day avg: ${r[line].toFixed(1)}`] : [])]
+        .forEach((l, n) => { const d = document.createElement('div'); d.textContent = l; if (!n) d.style.fontWeight = '600'; tip.append(d); });
+      const bx = box.getBoundingClientRect(); let x = ev.clientX - bx.left + 12; if (x + tip.offsetWidth > W) x -= tip.offsetWidth + 24;
+      tip.style.left = x + 'px'; tip.style.top = '8px';
+    });
+    hit.addEventListener('pointerleave', () => (tip.style.display = 'none'));
+    if (r.d.endsWith('-01') || i === 0) el('text', {x: m.l + i * bw, y: H - 8, 'font-size': 11, fill: 'var(--mut)'}, svg).textContent = mf(r.d);
+  });
+  if (line) el('polyline', {points: rows.map((r, i) => `${m.l + i * bw + bw / 2},${y(r[line])}`).join(' '), fill: 'none', stroke: 'var(--orange)', 'stroke-width': 2, 'pointer-events': 'none'}, svg);
+}
+
+function render() {
+  if (!DATA) return;
+  const rows = DATA.rows.map((r, i, a) => { const w = a.slice(Math.max(0, i - 6), i + 1); return {...r, avg: w.reduce((s, x) => s + x.su, 0) / w.length}; });
+  const today = rows[rows.length - 1], yest = rows[rows.length - 2] || {su: 0, og: 0, ig: 0};
+  const sum = (k) => rows.reduce((a, r) => a + r[k], 0);
+  const last7 = rows.slice(-7), prev7 = rows.slice(-14, -7);
+  const s7 = last7.reduce((a, r) => a + r.su, 0), p7 = prev7.reduce((a, r) => a + r.su, 0);
+  const a7 = last7.reduce((a, r) => a + r.og + r.ig, 0);
+  const tiles = [
+    ['Sign-ups since 1 Aug', fmt(sum('su')), `${(sum('su') / rows.length).toFixed(1)} per day on average`],
+    ['Sign-ups today', fmt(today.su), `Yesterday: ${yest.su}`],
+    ['Sign-ups, last 7 days', fmt(s7), p7 ? `${s7 >= p7 ? '+' : ''}${Math.round((s7 - p7) / p7 * 100)}% vs the 7 days before` : ''],
+    ['oGX APDs since 1 Aug', fmt(sum('og')), `GV ${sum('gv')} Â· GTa ${sum('gta')} Â· GTe ${sum('gte')}`],
+    ['iGX APDs since 1 Aug', fmt(sum('ig')), 'Approvals on Moroccan opportunities'],
+    ['APDs today', fmt(today.og + today.ig), `Last 7 days: ${a7} Â· yesterday: ${yest.og + yest.ig}`],
+  ];
+  document.getElementById('tiles').replaceChildren(...tiles.map(([k, v, n]) => {
+    const c = document.createElement('div'); c.className = 'c';
+    for (const [cls, t] of [['k', k], ['v', v], ['n', n]]) { const d = document.createElement('div'); d.className = cls; d.textContent = t; c.append(d); }
+    return c;
+  }));
+  chart(document.getElementById('c1'), rows, ['su'], ['var(--blue)'], 'avg');
+  chart(document.getElementById('c2'), rows, ['og', 'ig'], ['var(--purple)', 'var(--teal)']);
+  const wk = new Map();
+  for (const r of rows) {
+    const d = new Date(r.d + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7);
+    const k = d.toISOString().slice(0, 10); const w = wk.get(k) || {k, su: 0, og: 0, ig: 0, gv: 0, gta: 0, gte: 0};
+    for (const f of ['su', 'og', 'ig', 'gv', 'gta', 'gte']) w[f] += r[f]; wk.set(k, w);
+  }
+  document.getElementById('tb').replaceChildren(...[...wk.values()].reverse().map((w) => {
+    const tr = document.createElement('tr');
+    [mf(w.k), fmt(w.su), w.og, w.gv, w.gta, w.gte, w.ig, w.su ? (w.og / w.su * 100).toFixed(1) : 'â€”'].forEach((v) => { const td = document.createElement('td'); td.textContent = v; tr.append(td); });
+    return tr;
+  }));
+}
+
+async function tick() {
+  const st = document.getElementById('st'), dot = document.getElementById('dot');
+  try {
+    const r = await fetch('data.json?t=' + Date.now(), {cache: 'no-store'});
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    DATA = await r.json(); render();
+    const age = Math.round((Date.now() - new Date(DATA.updated_at)) / 60000);
+    dot.className = age > 30 ? 'dot err' : 'dot';
+    st.textContent = `Live Â· data from ${new Date(DATA.updated_at).toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'})} (${age} min ago)` + (age > 30 ? ' Â· refresh may be stuck' : '');
+  } catch (e) { dot.className = 'dot err'; st.textContent = 'Could not load data (' + e.message + ') Â· retrying in 1 min'; }
+}
+tick(); setInterval(tick, 60000);
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 150); });
+</script>
+</body>
+</html>
