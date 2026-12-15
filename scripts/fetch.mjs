@@ -69,3 +69,31 @@ const data = { updated_at: new Date().toISOString(), start: START, rows: days.ma
 await mkdir('site', { recursive: true });
 await writeFile('site/data.json', JSON.stringify(data));
 console.log(`OK: ${su.length} SUs, ${og.length} oGX APDs, ${ig.length} iGX APDs, ${days.length} days`);
+
+// ---------- Partner entities (partners.html) ----------
+// One line per exchange: direction, product, partner entity, approval date, realization date.
+// No names, no ids, no personal data.
+const P_START = process.env.PARTNERS_START || '2023-01-01';
+const PQ = `query($p:Int,$f:ApplicationFilter){ allOpportunityApplication(per_page:200,page:$p,filters:$f){ paging{ total_pages } data { id date_approved date_realized opportunity { home_mc { name } programme { short_name_display } } person { home_mc { name } } } } }`;
+const nice = (s) => {
+  if (!s) return 'Unknown';
+  const fix = { 'Turkiye': 'Türkiye', 'Mainland of China': 'China (Mainland)', 'Cote D\'Ivoire': 'Côte d\'Ivoire' };
+  if (fix[s]) return fix[s];
+  return s === s.toUpperCase() ? s.charAt(0) + s.slice(1).toLowerCase() : s;
+};
+const [oA, oR, iA, iR] = await Promise.all([
+  pull(PQ, 'allOpportunityApplication', { person_home_mc: MC, date_approved: { from: P_START } }),
+  pull(PQ, 'allOpportunityApplication', { person_home_mc: MC, date_realized: { from: P_START } }),
+  pull(PQ, 'allOpportunityApplication', { opportunity_home_mc: MC, date_approved: { from: P_START } }),
+  pull(PQ, 'allOpportunityApplication', { opportunity_home_mc: MC, date_realized: { from: P_START } }),
+]);
+const ex = new Map();
+[[oA, 'o'], [oR, 'o'], [iA, 'i'], [iR, 'i']].forEach(([arr, t]) => arr.forEach((x) => {
+  const partner = t === 'o' ? x.opportunity?.home_mc?.name : x.person?.home_mc?.name;
+  ex.set(t + x.id, [t, x.opportunity?.programme?.short_name_display || '?', nice(partner),
+    x.date_approved ? x.date_approved.slice(0, 10) : null, x.date_realized ? x.date_realized.slice(0, 10) : null]);
+}));
+const partners = { updated_at: new Date().toISOString(), start: P_START,
+  fields: ['dir', 'product', 'entity', 'approved', 'realized'], rows: [...ex.values()] };
+await writeFile('site/partners.json', JSON.stringify(partners));
+console.log(`OK: ${ex.size} exchanges with partner entities since ${P_START}`);
