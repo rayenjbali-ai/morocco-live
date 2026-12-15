@@ -3,136 +3,341 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LIVE Â· AIESEC in Morocco Â· SUs & APDs</title>
+<title>ALL UNITED · AIESEC in Morocco · Live</title>
+<meta name="theme-color" content="#0a0a14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f7fb;--panel:#fff;--fg:#1d2433;--mut:#6b7385;--line:#e4e7ee;--blue:#037ef3;--orange:#f85a40;--teal:#00c16e;--purple:#7552cc}
-@media (prefers-color-scheme: dark){:root{--bg:#12151c;--panel:#1b1f29;--fg:#e8ebf2;--mut:#9aa2b4;--line:#2a2f3c}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-.w{max-width:1200px;margin:0 auto;padding:24px 20px 40px;display:flex;flex-direction:column;gap:18px}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
-.eb{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-h1{margin:4px 0 0;font-size:28px;font-weight:650}
-.live{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--teal)}
-.dot.err{background:var(--orange)}
-@media (prefers-reduced-motion: no-preference){.dot:not(.err){animation:p 2s infinite}}
-@keyframes p{0%{box-shadow:0 0 0 0 rgba(0,193,110,.6)}70%{box-shadow:0 0 0 10px rgba(0,193,110,0)}100%{box-shadow:0 0 0 0 rgba(0,193,110,0)}}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.c{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
-.k{font-size:12px;color:var(--mut)}.v{font-size:30px;font-weight:650;font-variant-numeric:tabular-nums;margin-top:4px}.n{font-size:12px;color:var(--mut);margin-top:2px}
-h2{font-size:16px;margin:0 0 2px;font-weight:600}.sub{font-size:12px;color:var(--mut);margin:0 0 10px}
-.ch{position:relative;min-height:260px}.ch svg{width:100%;display:block}
-.lg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--mut);margin-top:6px}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
-.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.15);border-radius:8px;padding:8px 10px;font-size:12px;white-space:nowrap;display:none;z-index:5}
-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:500}
-.foot{font-size:12px;color:var(--mut)}
+:root{
+  --bg:#0a0a14; --panel:rgba(255,255,255,.06); --panel2:rgba(255,255,255,.1); --line:rgba(255,255,255,.12);
+  --fg:#f5f7ff; --mut:#a3a9c2;
+  --blue:#037ef3; --cyan:#2de2e6; --pink:#ff3cac; --orange:#ff7a1a; --lime:#b6ff3b; --purple:#8b5cf6;
+  --grad:linear-gradient(90deg,var(--blue),var(--cyan),var(--lime),var(--orange),var(--pink),var(--blue));
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 'Space Grotesk',system-ui,sans-serif;overflow-x:hidden}
+/* animated background blobs */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;filter:blur(70px);opacity:.55}
+.bg span{position:absolute;border-radius:50%;width:45vmax;height:45vmax;mix-blend-mode:screen}
+.bg span:nth-child(1){background:var(--blue);top:-15vmax;left:-10vmax}
+.bg span:nth-child(2){background:var(--pink);bottom:-20vmax;right:-10vmax;opacity:.7}
+.bg span:nth-child(3){background:var(--cyan);top:30%;left:40%;width:30vmax;height:30vmax;opacity:.5}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.06;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:3px 3px}
+
+.w{max-width:1240px;margin:0 auto;padding:22px 18px 60px;display:flex;flex-direction:column;gap:22px}
+
+/* top bar */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:Unbounded,'Arial Black',system-ui,sans-serif;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.brand b{color:var(--blue)}
+.live{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:13px;color:var(--mut);backdrop-filter:blur(10px)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
+.dot.err{background:var(--orange);box-shadow:0 0 12px var(--orange)}
+
+/* hero */
+.hero{position:relative;padding:34px 26px;border-radius:28px;background:linear-gradient(135deg,rgba(3,126,243,.25),rgba(255,60,172,.15));border:1px solid var(--line);overflow:hidden}
+.hero .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid var(--line)}
+.slogan{font-family:Unbounded,'Arial Black',system-ui,sans-serif;font-weight:900;text-transform:uppercase;line-height:.95;margin:18px 0 12px;font-size:clamp(34px,7.2vw,92px);letter-spacing:-.02em}
+.slogan .l{display:block}
+.slogan .g{background:var(--grad);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.slogan .o{-webkit-text-stroke:2px var(--fg);color:transparent}
+.hero p{margin:0;color:#d6dbf0;max-width:60ch;font-size:16px}
+.hero .big{font-family:Unbounded,'Arial Black',system-ui,sans-serif;font-weight:700}
+
+/* marquee */
+.mq{overflow:hidden;border-block:1px solid var(--line);padding:12px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq .t{display:flex;gap:40px;width:max-content;font-family:Unbounded,'Arial Black',system-ui,sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;white-space:nowrap}
+.mq .t span:nth-child(odd){color:var(--cyan)} .mq .t span:nth-child(even){-webkit-text-stroke:1px var(--fg);color:transparent}
+
+/* stat tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:14px}
+.tile{position:relative;padding:20px;border-radius:22px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(12px);overflow:hidden;transition:transform .25s,border-color .25s}
+.tile:hover{transform:translateY(-4px) rotate(-.4deg);border-color:rgba(255,255,255,.3)}
+.tile .e{font-size:22px}
+.tile .k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+.tile .v{font-family:Unbounded,'Arial Black',system-ui,sans-serif;font-weight:900;font-size:clamp(34px,4.4vw,48px);line-height:1.05;margin-top:6px;font-variant-numeric:tabular-nums}
+.tile .n{font-size:13px;color:var(--mut);margin-top:6px}
+.tile.hot{background:linear-gradient(135deg,rgba(255,122,26,.25),rgba(255,60,172,.2))}
+.tile.cool{background:linear-gradient(135deg,rgba(3,126,243,.28),rgba(45,226,230,.15))}
+.tile.lime{background:linear-gradient(135deg,rgba(182,255,59,.18),rgba(45,226,230,.12))}
+.up{color:var(--lime)} .down{color:var(--orange)}
+
+/* cards */
+.card{padding:22px;border-radius:24px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(12px);min-width:0}
+.card h2{font-family:Unbounded,'Arial Black',system-ui,sans-serif;font-weight:700;font-size:20px;margin:0 0 4px;text-transform:uppercase;letter-spacing:-.01em}
+.card .sub{color:var(--mut);font-size:13px;margin:0 0 14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:14px}
+.ch{position:relative;min-height:260px}.ch svg{width:100%;display:block;overflow:visible}
+.lg{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mut);margin-top:10px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.tip{position:absolute;pointer-events:none;background:#14142a;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.5);border-radius:12px;padding:10px 12px;font-size:13px;white-space:nowrap;display:none;z-index:5}
+.tip b{font-family:Unbounded,'Arial Black',system-ui,sans-serif;font-size:12px}
+
+/* programme split */
+.split{display:flex;height:16px;border-radius:999px;overflow:hidden;background:var(--panel2);margin:6px 0 12px}
+.split div{height:100%;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.prog{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.prog b{font-family:Unbounded,'Arial Black',system-ui,sans-serif;font-size:18px;display:block}
+
+/* table */
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:separate;border-spacing:0 6px;font-variant-numeric:tabular-nums;font-size:14px}
+th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:700;text-align:right;padding:0 12px}
+th:first-child,td:first-child{text-align:left}
+td{padding:10px 12px;background:var(--panel);text-align:right}
+td:first-child{border-radius:12px 0 0 12px;font-weight:700} td:last-child{border-radius:0 12px 12px 0}
+tr.best td{background:rgba(182,255,59,.14)}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:var(--lime);color:#0a0a14;margin-left:6px}
+
+.foot{text-align:center;color:var(--mut);font-size:12px;line-height:1.6}
+.foot .s{font-family:Unbounded,'Arial Black',system-ui,sans-serif;font-weight:900;font-size:14px;color:var(--fg);letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:6px}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(24px)}
+.rv.in{opacity:1;transform:none;transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+
+@media (prefers-reduced-motion: no-preference){
+  .bg span:nth-child(1){animation:f1 18s ease-in-out infinite alternate}
+  .bg span:nth-child(2){animation:f2 22s ease-in-out infinite alternate}
+  .bg span:nth-child(3){animation:f3 16s ease-in-out infinite alternate}
+  .slogan .g{animation:sh 6s linear infinite}
+  .mq .t{animation:mq 28s linear infinite}
+  .dot:not(.err){animation:pu 1.6s ease-out infinite}
+  .slogan .l{animation:in .9s cubic-bezier(.2,.8,.2,1) both}
+  .slogan .l:nth-child(2){animation-delay:.12s}.slogan .l:nth-child(3){animation-delay:.24s}.slogan .l:nth-child(4){animation-delay:.36s}
+}
+@media (prefers-reduced-motion: reduce){.rv{opacity:1;transform:none}}
+@keyframes f1{to{transform:translate(25vw,20vh) scale(1.2)}}
+@keyframes f2{to{transform:translate(-25vw,-15vh) scale(1.1)}}
+@keyframes f3{to{transform:translate(-20vw,15vh) scale(1.3)}}
+@keyframes sh{to{background-position:300% 0}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes pu{0%{box-shadow:0 0 0 0 rgba(182,255,59,.7)}100%{box-shadow:0 0 0 14px rgba(182,255,59,0)}}
+@keyframes in{from{opacity:0;transform:translateY(40px) skewY(4deg)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+.pop{animation:pop .5s ease}
 </style>
 </head>
 <body>
+<div class="bg"><span></span><span></span><span></span></div>
+<div class="grain"></div>
+
 <div class="w">
-  <div class="top">
-    <div><div class="eb">AIESEC in Morocco Â· MC HAKI Â· since 1 Aug 2026</div><h1>Rhythm of SUs &amp; APDs â€” live</h1></div>
-    <div class="live"><span class="dot" id="dot"></span><span id="st">Loadingâ€¦</span></div>
+  <div class="bar">
+    <div class="brand"><b>AIESEC</b> in Morocco · MC HAKI · 26.27</div>
+    <div class="live"><span class="dot" id="dot"></span><span id="st">Connecting…</span></div>
   </div>
-  <div class="tiles" id="tiles"></div>
-  <div class="c"><h2>Sign-ups per day</h2><p class="sub">Bars = daily sign-ups Â· line = 7-day average</p><div class="ch" id="c1"></div>
-    <div class="lg"><span><i style="background:var(--blue)"></i>Sign-ups</span><span><i style="background:var(--orange)"></i>7-day average</span></div></div>
-  <div class="c"><h2>Approvals (APDs) per day</h2><p class="sub">oGX = Moroccan EPs approved abroad Â· iGX = approvals on Moroccan opportunities</p><div class="ch" id="c2"></div>
-    <div class="lg"><span><i style="background:var(--purple)"></i>oGX APDs</span><span><i style="background:var(--teal)"></i>iGX APDs</span></div></div>
-  <div class="c"><h2>Weekly rhythm</h2><p class="sub">Weeks start Monday. SUâ†’APD = oGX approvals per 100 sign-ups that week.</p>
-    <div style="overflow-x:auto"><table><thead><tr><th>Week of</th><th>SUs</th><th>oGX APDs</th><th>GV</th><th>GTa</th><th>GTe</th><th>iGX APDs</th><th>SUâ†’APD</th></tr></thead><tbody id="tb"></tbody></table></div></div>
-  <div class="foot">Source: AIESEC GIS API (EXPA), refreshed about every 5 minutes; this page re-reads it every minute. SUs = people with home MC Morocco by registration date. APDs = applications by approval date (oGX: home MC Morocco; iGX: opportunity MC Morocco). Days in UTC. Counts only, no personal data.</div>
+
+  <section class="hero">
+    <span class="tag">⚡ Live operations rhythm</span>
+    <h1 class="slogan">
+      <span class="l">All united</span>
+      <span class="l o">for an</span>
+      <span class="l g">unbreakable</span>
+      <span class="l">AIESEC in Morocco</span>
+    </h1>
+    <p id="hype">Every sign-up and every approval, live from EXPA. Since 1 August we're at <span class="big" id="h-su">—</span> sign-ups and <span class="big" id="h-apd">—</span> approvals. Keep pushing. 🇲🇦</p>
+  </section>
+
+  <div class="mq" aria-hidden="true"><div class="t" id="mq"></div></div>
+
+  <section class="tiles">
+    <div class="tile cool rv"><div class="e">🚀</div><div class="k">Sign-ups since 1 Aug</div><div class="v" data-k="su_total">—</div><div class="n" id="n-su">&nbsp;</div></div>
+    <div class="tile hot rv"><div class="e">🔥</div><div class="k">Sign-ups today</div><div class="v" data-k="su_today">—</div><div class="n" id="n-today">&nbsp;</div></div>
+    <div class="tile rv"><div class="e">📈</div><div class="k">Last 7 days</div><div class="v" data-k="su_7">—</div><div class="n" id="n-7">&nbsp;</div></div>
+    <div class="tile lime rv"><div class="e">✈️</div><div class="k">oGX approvals</div><div class="v" data-k="og_total">—</div><div class="n" id="n-og">&nbsp;</div></div>
+    <div class="tile cool rv"><div class="e">🌍</div><div class="k">iGX approvals</div><div class="v" data-k="ig_total">—</div><div class="n">Approvals on Moroccan opportunities</div></div>
+    <div class="tile hot rv"><div class="e">🏆</div><div class="k">Best day ever</div><div class="v" data-k="best">—</div><div class="n" id="n-best">&nbsp;</div></div>
+  </section>
+
+  <section class="card rv">
+    <h2>Sign-ups per day</h2>
+    <p class="sub">Bars = daily sign-ups · glowing line = 7-day average. Tap a bar for details.</p>
+    <div class="ch" id="c1"></div>
+    <div class="lg"><span><i style="background:linear-gradient(var(--cyan),var(--blue))"></i>Sign-ups</span><span><i style="background:var(--pink)"></i>7-day average</span></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card rv">
+      <h2>Approvals per day</h2>
+      <p class="sub">oGX = Moroccan EPs going abroad · iGX = approvals on our opportunities</p>
+      <div class="ch" id="c2"></div>
+      <div class="lg"><span><i style="background:var(--lime)"></i>oGX</span><span><i style="background:var(--purple)"></i>iGX</span></div>
+    </section>
+    <section class="card rv">
+      <h2>oGX by programme</h2>
+      <p class="sub">Approvals since 1 August</p>
+      <div class="split" id="split"></div>
+      <div class="prog" id="prog"></div>
+      <h2 style="margin-top:22px">The vibe this week</h2>
+      <p class="sub" id="vibe" style="font-size:15px;color:var(--fg);margin:6px 0 0">—</p>
+    </section>
+  </div>
+
+  <section class="card rv">
+    <h2>Weekly rhythm</h2>
+    <p class="sub">Weeks start Monday. APD rate = oGX approvals per 100 sign-ups. 🟢 = best week for sign-ups.</p>
+    <div class="tw"><table><thead><tr><th>Week of</th><th>SUs</th><th>oGX</th><th>GV</th><th>GTa</th><th>GTe</th><th>iGX</th><th>APD rate</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </section>
+
+  <div class="foot">
+    <span class="s">All united for an unbreakable AIESEC in Morocco</span>
+    Live from the AIESEC GIS API (EXPA), refreshed about every 5 minutes. SUs = people with home MC Morocco by registration date. APDs = applications by approval date (oGX: home MC Morocco · iGX: opportunity MC Morocco). Days in UTC. Counts only, no personal data.
+  </div>
 </div>
+
 <script>
 const NS = 'http://www.w3.org/2000/svg';
-const fmt = (n) => n.toLocaleString('en-US');
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt = (n) => Math.round(n).toLocaleString('en-US');
 const mf = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
 const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.append(e); return e; };
-let DATA = null;
+const $ = (id) => document.getElementById(id);
+let DATA = null, first = true, shown = {};
 
-function chart(box, rows, keys, colors, line) {
+// marquee
+(() => {
+  const words = ['All united', 'Unbreakable', 'AIESEC in Morocco', 'MC HAKI', 'Sign up', 'Get approved', 'Go global', 'Lead beyond fear'];
+  const t = $('mq'); for (let r = 0; r < 2; r++) for (const w of words) { const s = document.createElement('span'); s.textContent = w + ' ✦'; t.append(s); }
+})();
+
+// reveal on scroll
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
+document.querySelectorAll('.rv').forEach((n) => io.observe(n));
+
+// count-up
+function count(node, to) {
+  const from = shown[node.dataset.k ?? node.id] ?? 0;
+  shown[node.dataset.k ?? node.id] = to;
+  if (RM || from === to) { node.textContent = fmt(to); return; }
+  if (!first) { node.classList.remove('pop'); void node.offsetWidth; node.classList.add('pop'); }
+  const t0 = performance.now(), dur = first ? 1400 : 600;
+  const step = (now) => { const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3); node.textContent = fmt(from + (to - from) * e); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+function niceMax(v) { const raw = Math.max(1, v) / 4, p = Math.pow(10, Math.floor(Math.log10(raw))); return Math.max(1, [1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].map((x) => x * p).find((x) => x >= raw)) * 4; }
+
+function chart(box, rows, keys, fills, line) {
   box.innerHTML = '';
-  const W = box.clientWidth || 900, H = 260, m = {t: 14, r: 10, b: 26, l: 40};
+  const W = box.clientWidth || 900, H = 270, m = {t: 16, r: 8, b: 28, l: 38};
   const svg = el('svg', {viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': 'Daily chart'}, box);
+  const defs = el('defs', {}, svg);
+  const g1 = el('linearGradient', {id: 'gsu', x1: 0, y1: 0, x2: 0, y2: 1}, defs);
+  el('stop', {offset: '0%', 'stop-color': '#2de2e6'}, g1); el('stop', {offset: '100%', 'stop-color': '#037ef3'}, g1);
+  const glow = el('filter', {id: 'glow', x: '-20%', y: '-20%', width: '140%', height: '140%'}, defs);
+  el('feGaussianBlur', {stdDeviation: 3, result: 'b'}, glow);
+  const mg = el('feMerge', {}, glow); el('feMergeNode', {in: 'b'}, mg); el('feMergeNode', {in: 'SourceGraphic'}, mg);
   const tip = document.createElement('div'); tip.className = 'tip'; box.append(tip);
   const tot = (r) => keys.reduce((a, k) => a + r[k], 0);
-  let max = Math.max(1, ...rows.map(tot), ...(line ? rows.map((r) => r[line]) : [0]));
-  const raw = max / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw)));
-  const step = Math.max(1, [1, 2, 5, 10].map((x) => x * p10).find((x) => x >= raw)); max = step * 4;
+  const max = niceMax(Math.max(...rows.map(tot), ...(line ? rows.map((r) => r[line]) : [0])));
   const y = (v) => H - m.b - v / max * (H - m.t - m.b);
   const bw = (W - m.l - m.r) / rows.length;
   for (let i = 0; i <= 4; i++) {
     const v = max * i / 4, yy = y(v);
-    el('line', {x1: m.l, x2: W - m.r, y1: yy, y2: yy, stroke: 'var(--line)'}, svg);
-    el('text', {x: m.l - 6, y: yy + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--mut)'}, svg).textContent = Math.round(v);
+    el('line', {x1: m.l, x2: W - m.r, y1: yy, y2: yy, stroke: 'rgba(255,255,255,.08)'}, svg);
+    el('text', {x: m.l - 8, y: yy + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#a3a9c2'}, svg).textContent = Math.round(v);
   }
-  const names = {su: 'Sign-ups', og: 'oGX APDs', ig: 'iGX APDs'};
+  const names = {su: 'Sign-ups', og: 'oGX approvals', ig: 'iGX approvals'};
+  const bars = [];
   rows.forEach((r, i) => {
     let base = 0;
-    keys.forEach((k, j) => { const v = r[k]; if (v) el('rect', {x: m.l + i * bw + bw * 0.12, width: Math.max(1, bw * 0.76), y: y(base + v), height: y(base) - y(base + v), fill: colors[j], rx: 1.5}, svg); base += v; });
-    const hit = el('rect', {x: m.l + i * bw, width: bw, y: m.t, height: H - m.t - m.b, fill: 'transparent'}, svg);
-    hit.addEventListener('pointermove', (ev) => {
-      tip.style.display = 'block'; tip.replaceChildren();
-      [mf(r.d), ...keys.map((k) => `${names[k]}: ${r[k]}`), ...(line ? [`7-day avg: ${r[line].toFixed(1)}`] : [])]
-        .forEach((l, n) => { const d = document.createElement('div'); d.textContent = l; if (!n) d.style.fontWeight = '600'; tip.append(d); });
-      const bx = box.getBoundingClientRect(); let x = ev.clientX - bx.left + 12; if (x + tip.offsetWidth > W) x -= tip.offsetWidth + 24;
-      tip.style.left = x + 'px'; tip.style.top = '8px';
+    keys.forEach((k, j) => {
+      const v = r[k];
+      if (v) { const rect = el('rect', {x: m.l + i * bw + bw * .14, width: Math.max(1.5, bw * .72), y: y(base + v), height: y(base) - y(base + v), fill: fills[j], rx: Math.min(3, bw * .3)}, svg); bars.push(rect); }
+      base += v;
     });
+    const hit = el('rect', {x: m.l + i * bw, width: bw, y: m.t, height: H - m.t - m.b, fill: 'transparent'}, svg);
+    const show = (ev) => {
+      tip.style.display = 'block'; tip.replaceChildren();
+      const h = document.createElement('b'); h.textContent = mf(r.d); tip.append(h);
+      for (const k of keys) { const d = document.createElement('div'); d.textContent = `${names[k]}: ${r[k]}`; tip.append(d); }
+      if (line) { const d = document.createElement('div'); d.textContent = `7-day avg: ${r[line].toFixed(1)}`; tip.append(d); }
+      const bx = box.getBoundingClientRect(); let x = ev.clientX - bx.left + 14; if (x + tip.offsetWidth > W) x -= tip.offsetWidth + 28;
+      tip.style.left = Math.max(0, x) + 'px'; tip.style.top = '6px';
+    };
+    hit.addEventListener('pointermove', show); hit.addEventListener('pointerdown', show);
     hit.addEventListener('pointerleave', () => (tip.style.display = 'none'));
-    if (r.d.endsWith('-01') || i === 0) el('text', {x: m.l + i * bw, y: H - 8, 'font-size': 11, fill: 'var(--mut)'}, svg).textContent = mf(r.d);
+    if (r.d.endsWith('-01')) el('text', {x: m.l + i * bw, y: H - 8, 'font-size': 11, fill: '#a3a9c2'}, svg).textContent = mf(r.d);
   });
-  if (line) el('polyline', {points: rows.map((r, i) => `${m.l + i * bw + bw / 2},${y(r[line])}`).join(' '), fill: 'none', stroke: 'var(--orange)', 'stroke-width': 2, 'pointer-events': 'none'}, svg);
+  let path;
+  if (line) path = el('polyline', {points: rows.map((r, i) => `${m.l + i * bw + bw / 2},${y(r[line])}`).join(' '), fill: 'none', stroke: '#ff3cac', 'stroke-width': 2.5, 'stroke-linejoin': 'round', filter: 'url(#glow)', 'pointer-events': 'none'}, svg);
+  // entry animation, first draw only
+  if (first && !RM) {
+    bars.forEach((b, i) => { const yy = +b.getAttribute('y'), hh = +b.getAttribute('height'); b.setAttribute('y', H - m.b); b.setAttribute('height', 0);
+      setTimeout(() => { b.style.transition = 'y .6s cubic-bezier(.2,.8,.2,1), height .6s cubic-bezier(.2,.8,.2,1)'; b.setAttribute('y', yy); b.setAttribute('height', hh); }, 40 + i * 4); });
+    if (path) { const L = path.getTotalLength(); path.style.strokeDasharray = L; path.style.strokeDashoffset = L; setTimeout(() => { path.style.transition = 'stroke-dashoffset 1.6s ease'; path.style.strokeDashoffset = 0; }, 300); }
+  }
 }
 
 function render() {
   if (!DATA) return;
   const rows = DATA.rows.map((r, i, a) => { const w = a.slice(Math.max(0, i - 6), i + 1); return {...r, avg: w.reduce((s, x) => s + x.su, 0) / w.length}; });
-  const today = rows[rows.length - 1], yest = rows[rows.length - 2] || {su: 0, og: 0, ig: 0};
+  const today = rows[rows.length - 1], yest = rows[rows.length - 2] || {su: 0};
   const sum = (k) => rows.reduce((a, r) => a + r[k], 0);
   const last7 = rows.slice(-7), prev7 = rows.slice(-14, -7);
   const s7 = last7.reduce((a, r) => a + r.su, 0), p7 = prev7.reduce((a, r) => a + r.su, 0);
+  const best = rows.reduce((a, r) => (r.su > a.su ? r : a), rows[0]);
+  const v = {su_total: sum('su'), su_today: today.su, su_7: s7, og_total: sum('og'), ig_total: sum('ig'), best: best.su};
+  document.querySelectorAll('.tile .v').forEach((n) => count(n, v[n.dataset.k]));
+  count($('h-su'), v.su_total); count($('h-apd'), v.og_total + v.ig_total);
+  $('n-su').textContent = `${(v.su_total / rows.length).toFixed(1)} per day on average`;
+  $('n-today').textContent = `Yesterday: ${yest.su}`;
+  const ch = p7 ? Math.round((s7 - p7) / p7 * 100) : 0;
+  $('n-7').replaceChildren(Object.assign(document.createElement('span'), {className: ch >= 0 ? 'up' : 'down', textContent: (ch >= 0 ? '▲ +' : '▼ ') + ch + '%'}), ' vs the 7 days before');
+  $('n-og').textContent = `GV ${sum('gv')} · GTa ${sum('gta')} · GTe ${sum('gte')}`;
+  $('n-best').textContent = `${mf(best.d)} — can we beat it? 👀`;
+
+  // programme split
+  const P = [['GV', sum('gv'), 'var(--lime)'], ['GTa', sum('gta'), 'var(--cyan)'], ['GTe', sum('gte'), 'var(--orange)']];
+  const pt = P.reduce((a, p) => a + p[1], 0) || 1;
+  $('split').replaceChildren(...P.map(([, n, c]) => { const d = document.createElement('div'); d.style.background = c; d.style.width = (n / pt * 100) + '%'; return d; }));
+  $('prog').replaceChildren(...P.map(([name, n, c]) => { const d = document.createElement('div'); const b = document.createElement('b'); b.textContent = n; b.style.color = c; d.append(b, `${name} · ${Math.round(n / pt * 100)}%`); return d; }));
+
+  // vibe line
   const a7 = last7.reduce((a, r) => a + r.og + r.ig, 0);
-  const tiles = [
-    ['Sign-ups since 1 Aug', fmt(sum('su')), `${(sum('su') / rows.length).toFixed(1)} per day on average`],
-    ['Sign-ups today', fmt(today.su), `Yesterday: ${yest.su}`],
-    ['Sign-ups, last 7 days', fmt(s7), p7 ? `${s7 >= p7 ? '+' : ''}${Math.round((s7 - p7) / p7 * 100)}% vs the 7 days before` : ''],
-    ['oGX APDs since 1 Aug', fmt(sum('og')), `GV ${sum('gv')} Â· GTa ${sum('gta')} Â· GTe ${sum('gte')}`],
-    ['iGX APDs since 1 Aug', fmt(sum('ig')), 'Approvals on Moroccan opportunities'],
-    ['APDs today', fmt(today.og + today.ig), `Last 7 days: ${a7} Â· yesterday: ${yest.og + yest.ig}`],
-  ];
-  document.getElementById('tiles').replaceChildren(...tiles.map(([k, v, n]) => {
-    const c = document.createElement('div'); c.className = 'c';
-    for (const [cls, t] of [['k', k], ['v', v], ['n', n]]) { const d = document.createElement('div'); d.className = cls; d.textContent = t; c.append(d); }
-    return c;
-  }));
-  chart(document.getElementById('c1'), rows, ['su'], ['var(--blue)'], 'avg');
-  chart(document.getElementById('c2'), rows, ['og', 'ig'], ['var(--purple)', 'var(--teal)']);
+  $('vibe').textContent = ch >= 10 ? `🚀 Sign-ups up ${ch}% on last week, with ${a7} approvals in 7 days. Momentum is real.`
+    : ch <= -10 ? `😤 Sign-ups down ${Math.abs(ch)}% on last week. ${a7} approvals in 7 days. Time to push the content and the referrals.`
+    : `⚖️ Steady week: ${s7} sign-ups and ${a7} approvals in 7 days. Let's turn it up.`;
+
+  chart($('c1'), rows, ['su'], ['url(#gsu)'], 'avg');
+  chart($('c2'), rows, ['og', 'ig'], ['#b6ff3b', '#8b5cf6']);
+
   const wk = new Map();
   for (const r of rows) {
     const d = new Date(r.d + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7);
     const k = d.toISOString().slice(0, 10); const w = wk.get(k) || {k, su: 0, og: 0, ig: 0, gv: 0, gta: 0, gte: 0};
     for (const f of ['su', 'og', 'ig', 'gv', 'gta', 'gte']) w[f] += r[f]; wk.set(k, w);
   }
-  document.getElementById('tb').replaceChildren(...[...wk.values()].reverse().map((w) => {
-    const tr = document.createElement('tr');
-    [mf(w.k), fmt(w.su), w.og, w.gv, w.gta, w.gte, w.ig, w.su ? (w.og / w.su * 100).toFixed(1) : 'â€”'].forEach((v) => { const td = document.createElement('td'); td.textContent = v; tr.append(td); });
+  const weeks = [...wk.values()].reverse(); const bw = weeks.reduce((a, w) => (w.su > a.su ? w : a), weeks[0]);
+  $('tb').replaceChildren(...weeks.map((w) => {
+    const tr = document.createElement('tr'); if (w === bw) tr.className = 'best';
+    [mf(w.k), fmt(w.su), w.og, w.gv, w.gta, w.gte, w.ig, w.su ? (w.og / w.su * 100).toFixed(1) : '—'].forEach((val, i) => {
+      const td = document.createElement('td'); td.textContent = val;
+      if (i === 0 && w === bw) td.append(Object.assign(document.createElement('span'), {className: 'pill', textContent: 'BEST'}));
+      tr.append(td);
+    });
     return tr;
   }));
+  first = false;
 }
 
 async function tick() {
-  const st = document.getElementById('st'), dot = document.getElementById('dot');
+  const st = $('st'), dot = $('dot');
   try {
     const r = await fetch('data.json?t=' + Date.now(), {cache: 'no-store'});
     if (!r.ok) throw new Error('HTTP ' + r.status);
-    DATA = await r.json(); render();
+    const d = await r.json();
+    const changed = !DATA || d.updated_at !== DATA.updated_at;
+    DATA = d; if (changed) render();
     const age = Math.round((Date.now() - new Date(DATA.updated_at)) / 60000);
     dot.className = age > 30 ? 'dot err' : 'dot';
-    st.textContent = `Live Â· data from ${new Date(DATA.updated_at).toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'})} (${age} min ago)` + (age > 30 ? ' Â· refresh may be stuck' : '');
-  } catch (e) { dot.className = 'dot err'; st.textContent = 'Could not load data (' + e.message + ') Â· retrying in 1 min'; }
+    st.textContent = age > 30 ? `Data ${age} min old · refresh may be stuck` : `LIVE · updated ${age < 1 ? 'just now' : age + ' min ago'}`;
+  } catch (e) { dot.className = 'dot err'; st.textContent = 'Reconnecting… (' + e.message + ')'; }
 }
 tick(); setInterval(tick, 60000);
-let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 150); });
+let rt, lw = innerWidth; addEventListener('resize', () => { if (innerWidth === lw) return; lw = innerWidth; clearTimeout(rt); rt = setTimeout(render, 200); });
 </script>
 </body>
 </html>
