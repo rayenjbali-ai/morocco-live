@@ -35,6 +35,10 @@ html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 'Space Gro
 .dot{width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
 .dot.err{background:var(--orange);box-shadow:0 0 12px var(--orange)}
 
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav a{font-size:13px;font-weight:700;text-decoration:none;color:var(--fg);padding:8px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(10px);transition:transform .2s}
+.nav a:hover{transform:translateY(-2px)}
+.nav a.on{background:var(--fg);color:var(--bg)}
 /* hero */
 .hero{position:relative;padding:34px 26px;border-radius:28px;background:linear-gradient(135deg,rgba(3,126,243,.25),rgba(255,60,172,.15));border:1px solid var(--line);overflow:hidden}
 .hero .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid var(--line)}
@@ -126,6 +130,7 @@ tr.best td{background:rgba(182,255,59,.14)}
 <div class="w">
   <div class="bar">
     <div class="brand"><b>AIESEC</b> in Morocco · MC HAKI · 26.27</div>
+    <div class="nav"><a class="on" href="./">⚡ Live SUs &amp; APDs</a><a href="partners.html">🌍 Partner entities</a><a href="global.html">🌐 Global network</a></div>
     <div class="live"><span class="dot" id="dot"></span><span id="st">Connecting…</span></div>
   </div>
 
