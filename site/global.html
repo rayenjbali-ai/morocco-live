@@ -28,6 +28,7 @@ html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 'Space Gro
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .brand{font-family:var(--H);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
 .brand b{color:var(--blue)}
+.fl{width:20px;height:14px;object-fit:cover;border-radius:3px;vertical-align:-2px;margin-right:7px;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
 .nav{display:flex;gap:8px;flex-wrap:wrap}
 .nav a{font-size:13px;font-weight:700;text-decoration:none;color:var(--fg);padding:8px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
 .nav a.on{background:var(--fg);color:var(--bg)}
@@ -167,7 +168,7 @@ table.t td:first-child{border-radius:12px 0 0 12px;font-weight:700} table.t td:l
 
   <div class="foot">
     <span class="s">All united for an unbreakable AIESEC in Morocco</span>
-    Network numbers come from EXPA office statistics (the current term, which matches activity since <span id="pf">1 Aug 2026</span>). Morocco's own flows come from our EXPA applications for the same period. Refreshed about every 5 minutes. Counts only, no personal data.
+    Network numbers come from EXPA office statistics (the current term, which matches activity since <span id="pf">1 Aug 2026</span>). Morocco's own numbers are counted from its EXPA applications for the same period, so they match what EXPA shows. Refreshed about every 5 minutes. Counts only, no personal data.
   </div>
 </div>
 
@@ -176,7 +177,8 @@ const $ = (id) => document.getElementById(id);
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
 const PC = {GV: 'var(--gv)', GTa: 'var(--gta)', GTe: 'var(--gte)'};
 const FL = {'Türkiye':'TR','Tunisia':'TN','Egypt':'EG','India':'IN','Vietnam':'VN','Sri Lanka':'LK','Azerbaijan':'AZ','The Netherlands':'NL','Indonesia':'ID','Korea':'KR','Brazil':'BR','Germany':'DE','Côte d\'Ivoire':'CI','Romania':'RO','Italy':'IT','Croatia':'HR','Switzerland':'CH','China (Mainland)':'CN','Russia':'RU','Bahrain':'BH','Serbia':'RS','Hungary':'HU','Dominican Republic':'DO','Ecuador':'EC','El Salvador':'SV','Spain':'ES','France':'FR','Portugal':'PT','Poland':'PL','Greece':'GR','Jordan':'JO','Lebanon':'LB','Kenya':'KE','Nigeria':'NG','Ghana':'GH','Pakistan':'PK','Malaysia':'MY','Thailand':'TH','Philippines':'PH','Japan':'JP','Taiwan':'TW','Hong Kong':'HK','Colombia':'CO','Mexico':'MX','Peru':'PE','Argentina':'AR','Chile':'CL','Czech Republic':'CZ','Slovakia':'SK','Belgium':'BE','Austria':'AT','Georgia':'GE','Armenia':'AM','Kazakhstan':'KZ','Kyrgyzstan':'KG','Ukraine':'UA','Morocco':'MA','Algeria':'DZ','Rwanda':'RW','Uganda':'UG','Tanzania':'TZ','Benin':'BJ','Togo':'TG','United Arab Emirates':'AE','Kuwait':'KW','Bangladesh':'BD','Nepal':'NP','Cambodia':'KH','Mongolia':'MN','Finland':'FI','Sweden':'SE','Denmark':'DK','United Kingdom':'GB','United States':'US','Canada':'CA','Australia':'AU','Bulgaria':'BG','Lithuania':'LT','Moldova':'MD','Bolivia':'BO','Paraguay':'PY','Venezuela':'VE','Costa Rica':'CR','Panama':'PA','Guatemala':'GT','Mozambique':'MZ','Burkina Faso':'BF','Singapore':'SG','New Zealand':'NZ','Myanmar':'MM','Ethiopia':'ET','Bosnia and Herzegovina':'BA'};
-const flag = (c) => { const k = FL[c]; return k ? String.fromCodePoint(...[...k].map((ch) => 127397 + ch.charCodeAt(0))) + ' ' : '🌍 '; };
+const flag = () => '';
+function named(el, c) { el.replaceChildren(); const k = FL[c]; if (k) { const i = document.createElement('img'); i.src = `https://flagcdn.com/w40/${k.toLowerCase()}.png`; i.alt = ''; i.className = 'fl'; el.append(i); } else el.append('🌍 '); el.append(c); return el; }
 const S = {dir: 'b', prod: 'all', met: 'a'};
 let G = null, P = null, stamp = '';
 
@@ -215,10 +217,10 @@ function render() {
     ['Network ' + metName(), fmt(total), selLabel()],
     ['Morocco', fmt(me.v), `${(me.v / total * 100).toFixed(1)}% of the network`],
     ['Morocco rank', me.v ? `#${meI + 1}` : '—', `out of ${active.length} active entities`],
-    ['#1 entity', E[0] ? flag(E[0].e) + E[0].e : '—', E[0] ? `${fmt(E[0].v)} · ${(E[0].v / total * 100).toFixed(0)}% of the network` : ''],
+    ['#1 entity', E[0] ? E[0].e : '—', E[0] ? `${fmt(E[0].v)} · ${(E[0].v / total * 100).toFixed(0)}% of the network` : ''],
     ['Gap to top 10', meI >= 10 ? '+' + fmt(E[9].v - me.v + 1) : meI >= 0 ? '✅ In' : '—', meI >= 10 ? `more ${metName()} to pass ${E[9].e}` : 'Morocco is in the top 10'],
   ];
-  $('tiles').replaceChildren(...tiles.map(([k, v, n]) => { const t = document.createElement('div'); t.className = 'tile'; for (const [c, s] of [['k', k], ['v', v], ['n', n]]) { const d = document.createElement('div'); d.className = c; d.textContent = s; if (c === 'v' && s.length > 9) d.style.fontSize = 'clamp(18px,2.2vw,26px)'; t.append(d); } return t; }));
+  $('tiles').replaceChildren(...tiles.map(([k, v, n]) => { const t = document.createElement('div'); t.className = 'tile'; for (const [c, s] of [['k', k], ['v', v], ['n', n]]) { const d = document.createElement('div'); d.className = c; if (c === 'v' && k === '#1 entity' && E[0]) named(d, s); else d.textContent = s; if (c === 'v' && s.length > 9) d.style.fontSize = 'clamp(18px,2.2vw,26px)'; t.append(d); } return t; }));
 
   // market share bar: top 8 + Morocco + rest
   const cols = ['#b6ff3b', '#2de2e6', '#ff3cac', '#ff7a1a', '#8b5cf6', '#037ef3', '#ffd23f', '#5eead4'];
@@ -227,7 +229,7 @@ function render() {
   const rest = total - parts.reduce((s, x) => s + x.v, 0); if (rest > 0) parts.push({e: 'Everyone else', v: rest, c: 'rgba(255,255,255,.22)'});
   $('sharesub').textContent = `Share of all network ${metName()} this term · ${selLabel()}.`;
   $('sharebar').replaceChildren(...parts.map((p) => { const d = document.createElement('div'); d.style.background = p.c; d.style.width = (p.v / total * 100) + '%'; d.title = `${p.e}: ${fmt(p.v)} (${(p.v / total * 100).toFixed(1)}%)`; if (p.v / total > .06) d.textContent = Math.round(p.v / total * 100) + '%'; return d; }));
-  $('sharelg').replaceChildren(...parts.map((p) => { const s = document.createElement('span'); const i = document.createElement('i'); i.style.background = p.c; s.append(i, `${p.e === 'Everyone else' ? '' : flag(p.e)}${p.e} ${(p.v / total * 100).toFixed(1)}%`); return s; }));
+  $('sharelg').replaceChildren(...parts.map((p) => { const s = document.createElement('span'); const i = document.createElement('i'); i.style.background = p.c; s.append(i, `${p.e} ${(p.v / total * 100).toFixed(1)}%`); return s; }));
 
   // leaderboard top 15 (+ Morocco)
   $('leadsub').textContent = `Ranked by ${metName()} · ${selLabel()}. Bar split by product.`;
@@ -235,7 +237,7 @@ function render() {
   const mkRow = (x, i) => {
     const r = document.createElement('div'); r.className = 'row' + (x.id === G.my_id ? ' me' : '');
     const no = document.createElement('div'); no.className = 'no'; no.textContent = String(i + 1).padStart(2, '0');
-    const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = flag(x.e) + x.e;
+    const nm = named(Object.assign(document.createElement('div'), {className: 'nm'}), x.e);
     const wrap = document.createElement('div'); const bars = document.createElement('div'); bars.className = 'bars'; bars.style.width = Math.max(3, x.v / max * 100) + '%';
     for (const p of PRODS()) if (x[p]) { const s = document.createElement('div'); s.style.background = x.id === G.my_id && PRODS().length === 1 ? 'var(--ma)' : PC[p]; s.style.width = (x[p] / x.v * 100) + '%'; s.title = `${p}: ${x[p]}`; bars.append(s); }
     wrap.append(bars);
@@ -254,7 +256,7 @@ function render() {
   $('convb').replaceChildren(...conv.map((x, i) => {
     const r = document.createElement('div'); r.className = 'row' + (x.id === G.my_id ? ' me' : '');
     const no = document.createElement('div'); no.className = 'no'; no.textContent = String(i + 1).padStart(2, '0');
-    const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = flag(x.e) + x.e;
+    const nm = named(Object.assign(document.createElement('div'), {className: 'nm'}), x.e);
     const wrap = document.createElement('div'); const bars = document.createElement('div'); bars.className = 'bars'; bars.style.width = Math.max(3, x.c / cmax * 100) + '%';
     const s = document.createElement('div'); s.style.width = '100%'; s.style.background = x.id === G.my_id ? 'var(--ma)' : 'linear-gradient(90deg,var(--purple),var(--cyan))'; bars.append(s); wrap.append(bars);
     const v = document.createElement('div'); v.className = 'val'; v.textContent = Math.round(x.c); v.title = `${fmt(x.re)} realizations / ${fmt(x.a)} approvals`;
@@ -284,11 +286,25 @@ function ours() {
   const shareCell = (tr, part, whole) => { const td = tr.insertCell(); const pct = whole ? part / whole * 100 : 0; td.textContent = whole ? pct.toFixed(1) + '%' : '—'; if (whole) { const m = document.createElement('span'); m.className = 'meter'; const b = document.createElement('b'); b.style.width = Math.min(100, pct) + '%'; m.append(b); td.append(m); } };
   for (const x of list) {
     const r = net.get(x.e); const inc = sum(r, 'i'), out = sum(r, 'o');
-    const tr = t.insertRow(); cell(tr, flag(x.e) + x.e);
+    const tr = t.insertRow(); named(tr.insertCell(), x.e);
     cell(tr, fmt(inc)); cell(tr, fmt(x.out)); shareCell(tr, x.out, inc);
     cell(tr, fmt(out)); cell(tr, fmt(x.inc)); shareCell(tr, x.inc, out);
   }
   if (!list.length) { const tr = t.insertRow(); const td = tr.insertCell(); td.colSpan = 7; td.textContent = 'No partner approvals in this selection yet.'; }
+}
+
+
+// Office stats leave out a few approvals that EXPA's own count includes, so Morocco's
+// row is rebuilt from Morocco's applications for the same period (this matches EXPA).
+function fixMorocco(g, p) {
+  const ix = (k) => g.fields.indexOf(k);
+  const row = g.rows.find((r) => String(r[0]) === g.my_id); if (!row) return;
+  for (const k of ['oGV', 'oGTa', 'oGTe', 'iGV', 'iGTa', 'iGTe']) { row[ix(k + '_apd')] = 0; row[ix(k + '_re')] = 0; }
+  for (const [dir, prod, , a, r] of p.rows) {
+    if (!['GV', 'GTa', 'GTe'].includes(prod)) continue;
+    if (a && a >= g.period_from) row[ix(dir + prod + '_apd')]++;
+    if (r && r >= g.period_from) row[ix(dir + prod + '_re')]++;
+  }
 }
 
 async function tick() {
@@ -297,6 +313,7 @@ async function tick() {
       fetch('global.json?t=' + Date.now(), {cache: 'no-store'}).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
       fetch('partners.json?t=' + Date.now(), {cache: 'no-store'}).then((r) => (r.ok ? r.json() : null)).catch(() => null),
     ]);
+    if (p) fixMorocco(g, p);
     const changed = g.updated_at !== stamp; G = g; P = p; stamp = g.updated_at;
     $('pf').textContent = new Date(g.period_from + 'T00:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'});
     if (changed) render();
