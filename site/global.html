@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global network · AIESEC in Morocco</title>
+<meta name="theme-color" content="#0a0a14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a14; --panel:rgba(255,255,255,.06); --panel2:rgba(255,255,255,.1); --line:rgba(255,255,255,.12);
+  --fg:#f5f7ff; --mut:#a3a9c2;
+  --blue:#037ef3; --cyan:#2de2e6; --pink:#ff3cac; --orange:#ff7a1a; --lime:#b6ff3b; --purple:#8b5cf6;
+  --gv:#ff3cac; --gta:#2de2e6; --gte:#ff7a1a; --ma:#ff2d55;
+  --grad:linear-gradient(90deg,var(--blue),var(--cyan),var(--lime),var(--orange),var(--pink),var(--blue));
+  --H:Unbounded,'Arial Black',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 'Space Grotesk',system-ui,sans-serif;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;filter:blur(70px);opacity:.5}
+.bg span{position:absolute;border-radius:50%;width:45vmax;height:45vmax;mix-blend-mode:screen}
+.bg span:nth-child(1){background:var(--cyan);top:-15vmax;left:-10vmax;opacity:.6}
+.bg span:nth-child(2){background:var(--purple);bottom:-20vmax;right:-10vmax}
+.bg span:nth-child(3){background:var(--blue);top:30%;left:40%;width:30vmax;height:30vmax;opacity:.5}
+.w{max-width:1240px;margin:0 auto;padding:22px 18px 60px;display:flex;flex-direction:column;gap:22px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--H);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.brand b{color:var(--blue)}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav a{font-size:13px;font-weight:700;text-decoration:none;color:var(--fg);padding:8px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.nav a.on{background:var(--fg);color:var(--bg)}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
+.dot.err{background:var(--orange);box-shadow:0 0 12px var(--orange)}
+
+.hero{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:30px 26px;border-radius:28px;background:linear-gradient(135deg,rgba(45,226,230,.2),rgba(139,92,246,.22));border:1px solid var(--line)}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid var(--line)}
+h1{font-family:var(--H);font-weight:900;text-transform:uppercase;line-height:.95;margin:16px 0 10px;font-size:clamp(32px,6vw,76px);letter-spacing:-.02em}
+h1 .g{background:var(--grad);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .o{-webkit-text-stroke:2px var(--fg);color:transparent}
+.hero p{margin:0;color:#d6dbf0;max-width:62ch;font-size:16px}
+.slog{font-family:var(--H);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-top:14px}
+.badge{width:190px;height:190px;border-radius:50%;display:grid;place-items:center;text-align:center;background:conic-gradient(from 0deg,var(--ma),var(--orange),var(--lime),var(--cyan),var(--blue),var(--purple),var(--ma));padding:6px}
+.badge>div{width:100%;height:100%;border-radius:50%;background:#0f0f1f;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.badge .r{font-family:var(--H);font-weight:900;font-size:56px;line-height:1}
+.badge .t{font-size:12px;color:var(--mut);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:640px){.hero{grid-template-columns:1fr}.badge{width:150px;height:150px}.badge .r{font-size:44px}}
+
+.ctrl{position:sticky;top:8px;z-index:20;display:flex;flex-wrap:wrap;gap:10px;padding:10px;border-radius:20px;background:rgba(10,10,20,.75);border:1px solid var(--line);backdrop-filter:blur(14px)}
+.seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--panel)}
+.seg button{font:700 13px 'Space Grotesk',system-ui,sans-serif;color:var(--mut);background:none;border:0;padding:7px 12px;border-radius:999px;cursor:pointer}
+.seg button.on{background:var(--fg);color:var(--bg)}
+.seg .lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);align-self:center;padding:0 6px 0 8px}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px}
+.tile{padding:20px;border-radius:22px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(12px)}
+.tile .k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.tile .v{font-family:var(--H);font-weight:900;font-size:clamp(26px,3.6vw,40px);line-height:1.1;margin-top:6px;font-variant-numeric:tabular-nums}
+.tile .n{font-size:13px;color:var(--mut);margin-top:4px}
+.card{padding:22px;border-radius:24px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(12px);min-width:0}
+.card h2{font-family:var(--H);font-weight:700;font-size:20px;margin:0 0 4px;text-transform:uppercase}
+.card .sub{color:var(--mut);font-size:13px;margin:0 0 16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:14px}
+
+.board{display:flex;flex-direction:column;gap:7px}
+.row{display:grid;grid-template-columns:36px minmax(110px,180px) 1fr 64px;align-items:center;gap:10px;padding:4px 6px;border-radius:12px}
+.row.me{background:rgba(255,45,85,.16);outline:1px solid rgba(255,45,85,.6)}
+.row .no{font-family:var(--H);font-weight:900;font-size:15px;color:var(--mut)}
+.row:nth-child(1) .no{color:var(--lime)}.row:nth-child(2) .no{color:var(--cyan)}.row:nth-child(3) .no{color:var(--pink)}
+.row .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .bars{display:flex;height:18px;border-radius:6px;overflow:hidden;background:var(--panel2)}
+.row .bars div{height:100%}
+.row .val{text-align:right;font-family:var(--H);font-weight:700;font-variant-numeric:tabular-nums;font-size:14px}
+.gap{text-align:center;color:var(--mut);letter-spacing:.3em}
+.lg{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mut);margin-top:12px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+
+.share{display:flex;height:34px;border-radius:12px;overflow:hidden;margin:6px 0 12px}
+.share div{height:100%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#0a0a14;white-space:nowrap;overflow:hidden;min-width:0}
+.sharelg{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px}
+.sharelg span{display:inline-flex;align-items:center;gap:6px}
+.sharelg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+.tw{overflow-x:auto}
+table.t{border-collapse:separate;border-spacing:0 6px;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+table.t th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:700;padding:0 10px;text-align:right}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t td{padding:10px;background:var(--panel);text-align:right;white-space:nowrap}
+table.t td:first-child{border-radius:12px 0 0 12px;font-weight:700} table.t td:last-child{border-radius:0 12px 12px 0}
+.meter{display:inline-block;width:70px;height:8px;border-radius:99px;background:var(--panel2);vertical-align:middle;margin-left:8px;overflow:hidden}
+.meter b{display:block;height:100%;background:var(--ma)}
+
+.foot{text-align:center;color:var(--mut);font-size:12px;line-height:1.6}
+.foot .s{font-family:var(--H);font-weight:900;font-size:14px;color:var(--fg);letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:6px}
+.rv{opacity:0;transform:translateY(24px)}.rv.in{opacity:1;transform:none;transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion: no-preference){
+  .bg span:nth-child(1){animation:f1 18s ease-in-out infinite alternate}
+  .bg span:nth-child(2){animation:f2 22s ease-in-out infinite alternate}
+  .bg span:nth-child(3){animation:f3 16s ease-in-out infinite alternate}
+  h1 .g{animation:sh 6s linear infinite}
+  .badge{animation:spin 14s linear infinite}.badge>div{animation:spin 14s linear infinite reverse}
+}
+@media (prefers-reduced-motion: reduce){.rv{opacity:1;transform:none}}
+@keyframes f1{to{transform:translate(25vw,20vh) scale(1.2)}}
+@keyframes f2{to{transform:translate(-25vw,-15vh) scale(1.1)}}
+@keyframes f3{to{transform:translate(-20vw,15vh) scale(1.3)}}
+@keyframes sh{to{background-position:300% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:560px){.ctrl{position:static}.tile{padding:16px}.row{grid-template-columns:30px 96px 1fr 50px;gap:8px}}
+</style>
+</head>
+<body>
+<div class="bg"><span></span><span></span><span></span></div>
+<div class="w">
+  <div class="bar">
+    <div class="brand"><b>AIESEC</b> in Morocco · MC HAKI · 26.27</div>
+    <div class="nav"><a href="./">⚡ Live SUs &amp; APDs</a><a href="partners.html">🌍 Partner entities</a><a class="on" href="global.html">🌐 Global network</a></div>
+    <div class="live"><span class="dot" id="dot"></span><span id="st">Loading…</span></div>
+  </div>
+
+  <section class="hero">
+    <div>
+      <span class="tag">🌐 The whole AIESEC network · this term</span>
+      <h1>Where does <span class="g">Morocco</span> <span class="o">stand?</span></h1>
+      <p>Every national entity's approvals and realizations this term, by product and direction, plus how much of each partner's exchange flow goes through us.</p>
+      <div class="slog">All united for an unbreakable AIESEC in Morocco</div>
+    </div>
+    <div class="badge" aria-label="Morocco's rank in the network"><div><span class="t">Morocco rank</span><span class="r" id="rank">—</span><span class="t" id="rankof">of —</span></div></div>
+  </section>
+
+  <div class="ctrl">
+    <div class="seg" data-k="dir"><span class="lbl">Direction</span><button data-v="b" class="on">oGX + iGX</button><button data-v="o">oGX ✈️</button><button data-v="i">iGX 🏠</button></div>
+    <div class="seg" data-k="prod"><span class="lbl">Product</span><button data-v="all" class="on">All</button><button data-v="GV">GV</button><button data-v="GTa">GTa</button><button data-v="GTe">GTe</button></div>
+    <div class="seg" data-k="met"><span class="lbl">Metric</span><button data-v="a" class="on">Approvals</button><button data-v="r">Realizations</button></div>
+  </div>
+
+  <section class="tiles" id="tiles"></section>
+
+  <section class="card rv" id="share">
+    <h2>Network market share</h2>
+    <p class="sub" id="sharesub">—</p>
+    <div class="share" id="sharebar"></div>
+    <div class="sharelg" id="sharelg"></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card rv" id="leader">
+      <h2>Leaderboard</h2>
+      <p class="sub" id="leadsub">—</p>
+      <div class="board" id="board"></div>
+      <div class="lg"><span><i style="background:var(--gv)"></i>GV</span><span><i style="background:var(--gta)"></i>GTa</span><span><i style="background:var(--gte)"></i>GTe</span><span><i style="background:var(--ma)"></i>Morocco</span></div>
+    </section>
+    <section class="card rv" id="conv">
+      <h2>Who converts best</h2>
+      <p class="sub">Realizations per 100 approvals this term, for the 15 biggest entities in the current selection. Higher = more approvals turn into real experiences.</p>
+      <div class="board" id="convb"></div>
+    </section>
+  </div>
+
+  <section class="card rv" id="ours">
+    <h2>Our partners in the whole network</h2>
+    <p class="sub" id="oursub">—</p>
+    <div class="tw"><table class="t" id="ourt"></table></div>
+  </section>
+
+  <div class="foot">
+    <span class="s">All united for an unbreakable AIESEC in Morocco</span>
+    Network numbers come from EXPA office statistics (the current term, which matches activity since <span id="pf">1 Aug 2026</span>). Morocco's own flows come from our EXPA applications for the same period. Refreshed about every 5 minutes. Counts only, no personal data.
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => Math.round(n).toLocaleString('en-US');
+const PC = {GV: 'var(--gv)', GTa: 'var(--gta)', GTe: 'var(--gte)'};
+const FL = {'Türkiye':'TR','Tunisia':'TN','Egypt':'EG','India':'IN','Vietnam':'VN','Sri Lanka':'LK','Azerbaijan':'AZ','The Netherlands':'NL','Indonesia':'ID','Korea':'KR','Brazil':'BR','Germany':'DE','Côte d\'Ivoire':'CI','Romania':'RO','Italy':'IT','Croatia':'HR','Switzerland':'CH','China (Mainland)':'CN','Russia':'RU','Bahrain':'BH','Serbia':'RS','Hungary':'HU','Dominican Republic':'DO','Ecuador':'EC','El Salvador':'SV','Spain':'ES','France':'FR','Portugal':'PT','Poland':'PL','Greece':'GR','Jordan':'JO','Lebanon':'LB','Kenya':'KE','Nigeria':'NG','Ghana':'GH','Pakistan':'PK','Malaysia':'MY','Thailand':'TH','Philippines':'PH','Japan':'JP','Taiwan':'TW','Hong Kong':'HK','Colombia':'CO','Mexico':'MX','Peru':'PE','Argentina':'AR','Chile':'CL','Czech Republic':'CZ','Slovakia':'SK','Belgium':'BE','Austria':'AT','Georgia':'GE','Armenia':'AM','Kazakhstan':'KZ','Kyrgyzstan':'KG','Ukraine':'UA','Morocco':'MA','Algeria':'DZ','Rwanda':'RW','Uganda':'UG','Tanzania':'TZ','Benin':'BJ','Togo':'TG','United Arab Emirates':'AE','Kuwait':'KW','Bangladesh':'BD','Nepal':'NP','Cambodia':'KH','Mongolia':'MN','Finland':'FI','Sweden':'SE','Denmark':'DK','United Kingdom':'GB','United States':'US','Canada':'CA','Australia':'AU','Bulgaria':'BG','Lithuania':'LT','Moldova':'MD','Bolivia':'BO','Paraguay':'PY','Venezuela':'VE','Costa Rica':'CR','Panama':'PA','Guatemala':'GT','Mozambique':'MZ','Burkina Faso':'BF','Singapore':'SG','New Zealand':'NZ','Myanmar':'MM','Ethiopia':'ET','Bosnia and Herzegovina':'BA'};
+const flag = (c) => { const k = FL[c]; return k ? String.fromCodePoint(...[...k].map((ch) => 127397 + ch.charCodeAt(0))) + ' ' : '🌍 '; };
+const S = {dir: 'b', prod: 'all', met: 'a'};
+let G = null, P = null, stamp = '';
+
+document.querySelectorAll('.seg').forEach((seg) => seg.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  seg.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); S[seg.dataset.k] = b.dataset.v; render();
+}));
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .1});
+document.querySelectorAll('.rv').forEach((n) => io.observe(n));
+
+const PRODS = () => (S.prod === 'all' ? ['GV', 'GTa', 'GTe'] : [S.prod]);
+const DIRS = () => (S.dir === 'b' ? ['o', 'i'] : [S.dir]);
+const metName = () => (S.met === 'a' ? 'approvals' : 'realizations');
+const selLabel = () => ({b: 'oGX + iGX', o: 'oGX', i: 'iGX'})[S.dir] + ' · ' + (S.prod === 'all' ? 'all products' : S.prod);
+// entity objects from global.json
+function entities() {
+  const F = G.fields; const ix = (k) => F.indexOf(k);
+  return G.rows.map((r) => {
+    const o = {id: String(r[0]), e: r[1], v: 0, a: 0, re: 0, GV: 0, GTa: 0, GTe: 0};
+    for (const d of DIRS()) for (const p of PRODS()) {
+      const ap = r[ix(d + p + '_apd')] || 0, rl = r[ix(d + p + '_re')] || 0;
+      o.a += ap; o.re += rl; const m = S.met === 'a' ? ap : rl; o.v += m; o[p] += m;
+    }
+    return o;
+  }).filter((o) => o.v > 0 || o.id === G.my_id).sort((a, b) => b.v - a.v);
+}
+
+function render() {
+  if (!G) return;
+  const E = entities(), total = E.reduce((s, x) => s + x.v, 0) || 1;
+  const meI = E.findIndex((x) => x.id === G.my_id), me = E[meI] || {v: 0, a: 0, re: 0};
+  const active = E.filter((x) => x.v > 0);
+  $('rank').textContent = me.v ? '#' + (meI + 1) : '—'; $('rankof').textContent = `of ${active.length} · ${metName()}`;
+
+  const tiles = [
+    ['Network ' + metName(), fmt(total), selLabel()],
+    ['Morocco', fmt(me.v), `${(me.v / total * 100).toFixed(1)}% of the network`],
+    ['Morocco rank', me.v ? `#${meI + 1}` : '—', `out of ${active.length} active entities`],
+    ['#1 entity', E[0] ? flag(E[0].e) + E[0].e : '—', E[0] ? `${fmt(E[0].v)} · ${(E[0].v / total * 100).toFixed(0)}% of the network` : ''],
+    ['Gap to top 10', meI >= 10 ? '+' + fmt(E[9].v - me.v + 1) : meI >= 0 ? '✅ In' : '—', meI >= 10 ? `more ${metName()} to pass ${E[9].e}` : 'Morocco is in the top 10'],
+  ];
+  $('tiles').replaceChildren(...tiles.map(([k, v, n]) => { const t = document.createElement('div'); t.className = 'tile'; for (const [c, s] of [['k', k], ['v', v], ['n', n]]) { const d = document.createElement('div'); d.className = c; d.textContent = s; if (c === 'v' && s.length > 9) d.style.fontSize = 'clamp(18px,2.2vw,26px)'; t.append(d); } return t; }));
+
+  // market share bar: top 8 + Morocco + rest
+  const cols = ['#b6ff3b', '#2de2e6', '#ff3cac', '#ff7a1a', '#8b5cf6', '#037ef3', '#ffd23f', '#5eead4'];
+  const parts = E.slice(0, 8).map((x, i) => ({e: x.e, v: x.v, c: x.id === G.my_id ? 'var(--ma)' : cols[i]}));
+  if (meI >= 8) parts.push({e: 'Morocco', v: me.v, c: 'var(--ma)'});
+  const rest = total - parts.reduce((s, x) => s + x.v, 0); if (rest > 0) parts.push({e: 'Everyone else', v: rest, c: 'rgba(255,255,255,.22)'});
+  $('sharesub').textContent = `Share of all network ${metName()} this term · ${selLabel()}.`;
+  $('sharebar').replaceChildren(...parts.map((p) => { const d = document.createElement('div'); d.style.background = p.c; d.style.width = (p.v / total * 100) + '%'; d.title = `${p.e}: ${fmt(p.v)} (${(p.v / total * 100).toFixed(1)}%)`; if (p.v / total > .06) d.textContent = Math.round(p.v / total * 100) + '%'; return d; }));
+  $('sharelg').replaceChildren(...parts.map((p) => { const s = document.createElement('span'); const i = document.createElement('i'); i.style.background = p.c; s.append(i, `${p.e === 'Everyone else' ? '' : flag(p.e)}${p.e} ${(p.v / total * 100).toFixed(1)}%`); return s; }));
+
+  // leaderboard top 15 (+ Morocco)
+  $('leadsub').textContent = `Ranked by ${metName()} · ${selLabel()}. Bar split by product.`;
+  const max = E[0]?.v || 1, show = E.slice(0, 15);
+  const mkRow = (x, i) => {
+    const r = document.createElement('div'); r.className = 'row' + (x.id === G.my_id ? ' me' : '');
+    const no = document.createElement('div'); no.className = 'no'; no.textContent = String(i + 1).padStart(2, '0');
+    const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = flag(x.e) + x.e;
+    const wrap = document.createElement('div'); const bars = document.createElement('div'); bars.className = 'bars'; bars.style.width = Math.max(3, x.v / max * 100) + '%';
+    for (const p of PRODS()) if (x[p]) { const s = document.createElement('div'); s.style.background = x.id === G.my_id && PRODS().length === 1 ? 'var(--ma)' : PC[p]; s.style.width = (x[p] / x.v * 100) + '%'; s.title = `${p}: ${x[p]}`; bars.append(s); }
+    wrap.append(bars);
+    const v = document.createElement('div'); v.className = 'val'; v.textContent = fmt(x.v);
+    r.append(no, nm, wrap, v); return r;
+  };
+  const rows = show.map(mkRow);
+  if (meI >= 15) { const g = document.createElement('div'); g.className = 'gap'; g.textContent = '• • •'; rows.push(g, mkRow(me, meI)); }
+  $('board').replaceChildren(...rows);
+
+  // conversion: realizations per 100 approvals, top 15 by approvals in selection
+  const big = E.filter((x) => x.a >= 10).sort((a, b) => b.a - a.a).slice(0, 15);
+  if (!big.some((x) => x.id === G.my_id) && me.a >= 1) big.push(me);
+  const conv = big.map((x) => ({...x, c: x.a ? x.re / x.a * 100 : 0})).sort((a, b) => b.c - a.c);
+  const cmax = Math.max(100, ...conv.map((x) => x.c));
+  $('convb').replaceChildren(...conv.map((x, i) => {
+    const r = document.createElement('div'); r.className = 'row' + (x.id === G.my_id ? ' me' : '');
+    const no = document.createElement('div'); no.className = 'no'; no.textContent = String(i + 1).padStart(2, '0');
+    const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = flag(x.e) + x.e;
+    const wrap = document.createElement('div'); const bars = document.createElement('div'); bars.className = 'bars'; bars.style.width = Math.max(3, x.c / cmax * 100) + '%';
+    const s = document.createElement('div'); s.style.width = '100%'; s.style.background = x.id === G.my_id ? 'var(--ma)' : 'linear-gradient(90deg,var(--purple),var(--cyan))'; bars.append(s); wrap.append(bars);
+    const v = document.createElement('div'); v.className = 'val'; v.textContent = Math.round(x.c); v.title = `${fmt(x.re)} realizations / ${fmt(x.a)} approvals`;
+    r.append(no, nm, wrap, v); return r;
+  }));
+
+  // our partners: their totals in the network vs flows with Morocco (approvals, same period)
+  ours();
+}
+
+function ours() {
+  const t = $('ourt'); t.replaceChildren();
+  if (!P) { $('oursub').textContent = 'Loading our partner data…'; return; }
+  const from = G.period_from, prods = PRODS();
+  const F = G.fields, ix = (k) => F.indexOf(k);
+  const net = new Map(G.rows.map((r) => [r[1], r]));
+  const mine = new Map();
+  for (const [dir, prod, ent, a] of P.rows) {
+    if (!a || a < from || !prods.includes(prod)) continue;
+    const o = mine.get(ent) || {e: ent, out: 0, inc: 0}; dir === 'o' ? o.out++ : o.inc++; mine.set(ent, o);
+  }
+  const list = [...mine.values()].filter((x) => net.has(x.e)).sort((a, b) => (b.out + b.inc) - (a.out + a.inc)).slice(0, 10);
+  $('oursub').textContent = `Our top partners this term (${prods.join(' + ')} approvals since ${new Date(from + 'T00:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'})}). "Their iGX" = all EPs they approved from every entity; "from Morocco" = how many of those were ours.`;
+  const hr = t.insertRow(); ['Partner', 'Their iGX approvals', 'From Morocco', 'Our share', 'Their oGX approvals', 'To Morocco', 'Our share'].forEach((h) => { const th = document.createElement('th'); th.textContent = h; hr.append(th); });
+  const sum = (r, d) => prods.reduce((s, p) => s + (r[ix(d + p + '_apd')] || 0), 0);
+  const cell = (tr, v) => { tr.insertCell().textContent = v; };
+  const shareCell = (tr, part, whole) => { const td = tr.insertCell(); const pct = whole ? part / whole * 100 : 0; td.textContent = whole ? pct.toFixed(1) + '%' : '—'; if (whole) { const m = document.createElement('span'); m.className = 'meter'; const b = document.createElement('b'); b.style.width = Math.min(100, pct) + '%'; m.append(b); td.append(m); } };
+  for (const x of list) {
+    const r = net.get(x.e); const inc = sum(r, 'i'), out = sum(r, 'o');
+    const tr = t.insertRow(); cell(tr, flag(x.e) + x.e);
+    cell(tr, fmt(inc)); cell(tr, fmt(x.out)); shareCell(tr, x.out, inc);
+    cell(tr, fmt(out)); cell(tr, fmt(x.inc)); shareCell(tr, x.inc, out);
+  }
+  if (!list.length) { const tr = t.insertRow(); const td = tr.insertCell(); td.colSpan = 7; td.textContent = 'No partner approvals in this selection yet.'; }
+}
+
+async function tick() {
+  try {
+    const [g, p] = await Promise.all([
+      fetch('global.json?t=' + Date.now(), {cache: 'no-store'}).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
+      fetch('partners.json?t=' + Date.now(), {cache: 'no-store'}).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    ]);
+    const changed = g.updated_at !== stamp; G = g; P = p; stamp = g.updated_at;
+    $('pf').textContent = new Date(g.period_from + 'T00:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'});
+    if (changed) render();
+    const age = Math.round((Date.now() - new Date(g.updated_at)) / 60000);
+    $('dot').className = age > 30 ? 'dot err' : 'dot';
+    $('st').textContent = age > 30 ? `Data ${age} min old` : `LIVE · updated ${age < 1 ? 'just now' : age + ' min ago'}`;
+  } catch (e) { $('dot').className = 'dot err'; $('st').textContent = 'Reconnecting… (' + e.message + ')'; }
+}
+tick(); setInterval(tick, 60000);
+</script>
+</body>
+</html>
