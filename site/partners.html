@@ -29,6 +29,7 @@ a{color:var(--cyan)}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .brand{font-family:var(--H);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
 .brand b{color:var(--blue)}
+.fl{width:20px;height:14px;object-fit:cover;border-radius:3px;vertical-align:-2px;margin-right:7px;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
 .nav{display:flex;gap:8px;flex-wrap:wrap}
 .nav a{font-size:13px;font-weight:700;text-decoration:none;color:var(--fg);padding:8px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
 .nav a.on{background:var(--fg);color:var(--bg)}
@@ -196,7 +197,8 @@ const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','
 const MONL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const PC = {GV: 'var(--gv)', GTa: 'var(--gta)', GTe: 'var(--gte)'};
 const FL = {'Türkiye':'TR','Turkey':'TR','Tunisia':'TN','Egypt':'EG','India':'IN','Vietnam':'VN','Sri Lanka':'LK','Azerbaijan':'AZ','The Netherlands':'NL','Netherlands':'NL','Indonesia':'ID','Korea':'KR','Brazil':'BR','Germany':'DE','Côte d\'Ivoire':'CI','Romania':'RO','Italy':'IT','Croatia':'HR','Switzerland':'CH','China (Mainland)':'CN','Russia':'RU','Bahrain':'BH','Serbia':'RS','Hungary':'HU','Dominican Republic':'DO','Ecuador':'EC','El Salvador':'SV','Spain':'ES','France':'FR','Portugal':'PT','Poland':'PL','Greece':'GR','Jordan':'JO','Lebanon':'LB','Kenya':'KE','Nigeria':'NG','Ghana':'GH','Senegal':'SN','Pakistan':'PK','Malaysia':'MY','Thailand':'TH','Philippines':'PH','Japan':'JP','Taiwan':'TW','Hong Kong':'HK','Colombia':'CO','Mexico':'MX','Peru':'PE','Argentina':'AR','Chile':'CL','Czech Republic':'CZ','Czechia':'CZ','Slovakia':'SK','Belgium':'BE','Austria':'AT','Georgia':'GE','Armenia':'AM','Kazakhstan':'KZ','Uzbekistan':'UZ','Ukraine':'UA','Morocco':'MA','Algeria':'DZ','Rwanda':'RW','Uganda':'UG','Tanzania':'TZ','Cameroon':'CM','Benin':'BJ','Togo':'TG','Mauritius':'MU','United Arab Emirates':'AE','Oman':'OM','Qatar':'QA','Saudi Arabia':'SA','Kuwait':'KW','Bangladesh':'BD','Nepal':'NP','Cambodia':'KH','Mongolia':'MN','Finland':'FI','Sweden':'SE','Norway':'NO','Denmark':'DK','Ireland':'IE','United Kingdom':'GB','United States':'US','Canada':'CA','Australia':'AU','Bulgaria':'BG','Slovenia':'SI','Lithuania':'LT','Latvia':'LV','Estonia':'EE','North Macedonia':'MK','Albania':'AL','Montenegro':'ME','Moldova':'MD','Cyprus':'CY','Malta':'MT','Bolivia':'BO','Paraguay':'PY','Uruguay':'UY','Venezuela':'VE','Costa Rica':'CR','Panama':'PA','Guatemala':'GT','Honduras':'HN','Nicaragua':'NI','Puerto Rico':'PR','Iceland':'IS','Luxembourg':'LU','Kyrgyzstan':'KG','Tajikistan':'TJ','Ethiopia':'ET','Zambia':'ZM','Zimbabwe':'ZW','South Africa':'ZA','Botswana':'BW','Namibia':'NA','Malawi':'MW','Mozambique':'MZ','Madagascar':'MG','Burkina Faso':'BF','Mali':'ML','Niger':'NE','Guinea':'GN','Gabon':'GA','Congo':'CG','Liberia':'LR','Sierra Leone':'SL','Gambia':'GM','Libya':'LY','Iraq':'IQ','Palestine':'PS','Syria':'SY','Yemen':'YE','Singapore':'SG','New Zealand':'NZ','Myanmar':'MM','Laos':'LA'};
-const flag = (c) => { const k = FL[c]; return k ? String.fromCodePoint(...[...k].map((ch) => 127397 + ch.charCodeAt(0))) + ' ' : '🌍 '; };
+const flag = () => '';
+function named(el, c) { el.replaceChildren(); const k = FL[c]; if (k) { const i = document.createElement('img'); i.src = `https://flagcdn.com/w40/${k.toLowerCase()}.png`; i.alt = ''; i.className = 'fl'; el.append(i); } else el.append('🌍 '); el.append(c); return el; }
 
 const S = {dir: 'o', prod: 'all', per: 'all', met: 'a'};
 let D = null, stamp = null;
@@ -244,10 +246,10 @@ function render() {
     ['Approvals', fmt(apd), label()],
     ['Realizations', fmt(re), apd ? `${Math.round(re / apd * 100)}% of the approval count` : ''],
     ['Partner entities', fmt(ranked.length), `that we had ${metName()} with`],
-    ['#1 entity', top[0] ? flag(top[0].e) + top[0].e : '—', top[0] ? `${Math.round(top[0].n / total * 100)}% of all ${metName()}` : ''],
+    ['#1 entity', top[0] ? top[0].e : '—', top[0] ? `${Math.round(top[0].n / total * 100)}% of all ${metName()}` : ''],
     ['Top 10 share', Math.round(top10 / total * 100) + '%', `of ${metName()} come from 10 entities`],
   ];
-  $('tiles').replaceChildren(...tiles.map(([k, v, n]) => { const t = document.createElement('div'); t.className = 'tile'; for (const [c, s] of [['k', k], ['v', v], ['n', n]]) { const d = document.createElement('div'); d.className = c; d.textContent = s; if (c === 'v' && s.length > 9) d.style.fontSize = 'clamp(20px,2.4vw,28px)'; t.append(d); } return t; }));
+  $('tiles').replaceChildren(...tiles.map(([k, v, n]) => { const t = document.createElement('div'); t.className = 'tile'; for (const [c, s] of [['k', k], ['v', v], ['n', n]]) { const d = document.createElement('div'); d.className = c; if (c === 'v' && k === '#1 entity' && top[0]) named(d, s); else d.textContent = s; if (c === 'v' && s.length > 9) d.style.fontSize = 'clamp(20px,2.4vw,28px)'; t.append(d); } return t; }));
 
   // top 10
   $('top10sub').textContent = `Ranked by ${metName()} · ${label()}. Bar split by product.`;
@@ -255,7 +257,7 @@ function render() {
   $('rank').replaceChildren(...top.map((x, i) => {
     const r = document.createElement('div'); r.className = 'row';
     const no = document.createElement('div'); no.className = 'no'; no.textContent = String(i + 1).padStart(2, '0');
-    const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = flag(x.e) + x.e; nm.title = x.e;
+    const nm = named(Object.assign(document.createElement('div'), {className: 'nm', title: x.e}), x.e);
     const bars = document.createElement('div'); bars.className = 'bars'; bars.style.width = Math.max(6, x.n / max * 100) + '%';
     for (const p of ['GV', 'GTa', 'GTe']) if (x[p]) { const s = document.createElement('div'); s.style.background = PC[p]; s.style.width = (x[p] / x.n * 100) + '%'; s.title = `${p}: ${x[p]}`; bars.append(s); }
     const wrap = document.createElement('div'); wrap.append(bars);
@@ -270,7 +272,7 @@ function render() {
   const mat = $('mat'); mat.replaceChildren();
   const hr = mat.insertRow(); ['Entity', 'GV', 'GTa', 'GTe', 'All'].forEach((h) => { const th = document.createElement('th'); th.textContent = h; hr.append(th); });
   for (const x of top) {
-    const tr = mat.insertRow(); tr.insertCell().textContent = flag(x.e) + x.e;
+    const tr = mat.insertRow(); named(tr.insertCell(), x.e);
     for (const p of ['GV', 'GTa', 'GTe']) { const td = tr.insertCell(); td.style.background = heatBg(x[p], mm, PC[p]); td.textContent = x[p] || '·'; if (x[p] && prodTot[p]) td.title = `${Math.round(x[p] / prodTot[p] * 100)}% of all ${p} ${metName()}`; }
     const td = tr.insertCell(); td.textContent = x.n; td.style.fontWeight = '700';
   }
@@ -297,7 +299,7 @@ function render() {
     const ul = document.createElement('ul');
     const prep = (n.i - 2 + 12) % 12;
     const li0 = document.createElement('li'); li0.textContent = kind === 'a' ? `Start pushing in ${MONL[prep]}: fill the pipeline, interviews and partner calls.` : `From ${MONL[prep]}: visas, pre-departure and arrival prep for the approved EPs.`; ul.append(li0);
-    for (const [k, v] of drivers(kind, n.i)) { const [e, p] = k.split('|'); const li = document.createElement('li'); li.textContent = `${flag(e)}${e} · ${p} usually brings ${v} in ${MON[n.i]}`; ul.append(li); }
+    for (const [k, v] of drivers(kind, n.i)) { const [e, p] = k.split('|'); const li = document.createElement('li'); named(li, e); li.append(` · ${p} usually brings ${v} in ${MON[n.i]}`); ul.append(li); }
     c.append(w, t, cd, ul); cards.push(c);
   }
   const other = document.createElement('div'); other.className = 'pk-card';
@@ -314,7 +316,7 @@ function render() {
   const h2 = hm.insertRow(); ['Entity', ...MON].forEach((h) => { const th = document.createElement('th'); th.textContent = h; h2.append(th); });
   const hmax = Math.max(1, ...top.flatMap((x) => x.m));
   for (const x of top) {
-    const tr = hm.insertRow(); tr.insertCell().textContent = flag(x.e) + x.e;
+    const tr = hm.insertRow(); named(tr.insertCell(), x.e);
     const best = x.m.indexOf(Math.max(...x.m));
     x.m.forEach((v, i) => { const td = tr.insertCell(); td.textContent = v || '·'; td.style.background = heatBg(v, hmax, S.met === 'a' ? 'var(--apd)' : 'var(--re)'); if (v && i === best) td.className = 'pk'; });
   }
